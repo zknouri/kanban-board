@@ -3,7 +3,13 @@ import { useState } from "react";
 import AddTaskForm from "./AddTaskForm";
 import TaskCard from "./TaskCard";
 
-export default function Column() {
+export default function Column({
+  columnName,
+  columnRef,
+}: {
+  columnName: string;
+  columnRef?: React.RefObject<HTMLUListElement | null>;
+}) {
   const [isAddCardOpen, setIsAddCardOpen] = useState<boolean>(false);
 
   function addCardCloseHandler(): void {
@@ -11,9 +17,12 @@ export default function Column() {
   }
 
   return (
-    <section className="bg-linear-to-r from-blue-100 to-cyan-100 rounded-2xl text-zinc-700 w-[98%] mt-4 border border-cyan-700 pb-2">
-      <div className="relative flex justify-center items-center bg-linear-to-r from-blue-300 to-cyan-300 rounded-t-2xl h-10 border-b border-cyan-700">
-        <h2 className="text-center font-extrabold text-2xl">To Do</h2>
+    <section
+      ref={columnRef}
+      className="bg-linear-to-r from-blue-100 to-cyan-100 rounded-2xl text-zinc-700 min-w-78 max-w-3xl max-h-[calc(100vh-14rem)] mt-4 border border-cyan-700 pb-2 overflow-y-auto scrollbar-none snap-y snap-mandatory scroll-smooth"
+    >
+      <div className="sticky top-0 z-10 flex justify-center items-center bg-linear-to-r from-blue-300 to-cyan-300 rounded-t-2xl h-10 border-b border-cyan-700">
+        <h2 className="text-center font-extrabold text-2xl">{columnName}</h2>
         <button
           onClick={() => {
             setIsAddCardOpen(true);
@@ -30,6 +39,12 @@ export default function Column() {
         ) : (
           ""
         )}
+        <TaskCard />
+        <TaskCard />
+        <TaskCard />
+        <TaskCard />
+        <TaskCard />
+        <TaskCard />
         <TaskCard />
       </div>
     </section>

@@ -16,7 +16,7 @@ export default function AddTaskForm({
           id="title"
           className="w-[65%] bg-linear-to-r from-blue-100 to-cyan-100 rounded-lg px-2 py-0.5"
         />
-        <button className="absolute right-2 top-0.5">&#10010;</button>
+        <button className="absolute right-2 top-0.5 hover:scale-120 active:scale-120 cursor-pointer">&#10010;</button>
       </div>
       <div className="flex justify-end mt-2">
         <ul className="flex justify-end flex-wrap gap-0.5 w-[65%]">
@@ -67,10 +67,9 @@ export default function AddTaskForm({
         />
       </div>
       <div
-        onClick={onAddCardClose}
         className="flex justify-end gap-2 mt-2 font-bold"
       >
-        <button className="bg-linear-to-r from-red-400 to-red-500 border border-cyan-700 rounded-xl p-1 cursor-pointer hover:scale-105 active:scale-105">
+        <button onClick={onAddCardClose} className="bg-linear-to-r from-red-400 to-red-500 border border-cyan-700 rounded-xl p-1 cursor-pointer hover:scale-105 active:scale-105">
           Cancel
         </button>
         <button className="bg-linear-to-r from-green-400 to-green-500 border border-cyan-700 rounded-xl p-1 cursor-pointer hover:scale-105 active:scale-105">
